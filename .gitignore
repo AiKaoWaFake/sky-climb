@@ -1,0 +1,13 @@
+# Vivado projects and outputs
+project/
+vivado/
+.Xil/
+*.jou
+*.log
+*.str
+*.bit
+# Simulation outputs
+*.vvp
+*.vcd
+*.ppm
+sim/*.mem
