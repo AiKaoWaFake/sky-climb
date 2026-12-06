@@ -1,5 +1,7 @@
 # Sky Climb: Doodle Jump reimagined (CPE222 final project)
 
+**[Read the full project report (PDF)](docs/SkyClimb_Final_Report.pdf)**
+
 A Doodle Jump-style vertical climbing game written entirely in Verilog for the **Digilent Nexys A7-100T** with VGA output (640x480 @ 60 Hz). No soft processor.
 
 ## Flow
@@ -52,10 +54,10 @@ See `docs/SPRITES.md` (PNG -> `.mem` with `python tools/png2mem.py`) and `docs/P
 cd sim && ./run_tests.sh
 ```
 - `tb_directed.v`: damage / invincibility blink / shield, item pickups, jetpack, glacier sliding, wind, pause
-- `tb_core.v`: a bot plays 30000 frames (checks for X values, restart, stage and event coverage)
+- `tb_core.v`: a bot plays 30000 frames (checks for X values and restart; all events and most hazards appear)
 - `tb_progress.v`: difficulty scaling (score thresholds, platform gaps at three levels, event stacking limits, spawn rates)
 - `tb_session.v`: 42 checks of the whole menu/multiplayer flow (names, DEL, 10-char limit, rotation, banking, ranking with ties, pause/resume, new game)
-- `tb_accel.v`: ADXL362 behavioural model checks the SPI reads, dead zone, clamp, calibration and invert
+- `tb_accel.v`: ADXL362 behavioural model checks the SPI reads of both axes, the filtered tilt, dead zone, clamp, calibration, invert and axis select
 - `tb_render.v`, `tb_sprites.v`, `tb_screens.v`: render the full top level to `.ppm` frames (menu, play, pause, all sprites; examples in `docs/`)
 
 ## Module overview (`src/`)
@@ -91,7 +93,7 @@ Simulated with Icarus Verilog only. It has **not** yet been synthesized or tried
 - AI coding assistant (Claude) helped draft and debug the code; the team reviews and must understand all of it
 
 ## Presentation
-`docs/presentation/` has the final-project slides and the proposal (PDF).
+`docs/SkyClimb_Final_Report.pdf` is the full project report; `docs/presentation/` has the final-project slides and the proposal (PDF).
 
 ## Team
 10 Baht Por P: Wasuphon Chaosahnguan, Wuttipatara Arpanakapan, Siyon Duendensirikul, Theerin Boonputtham, Achira Tinnakorn. CPE222 Digital Electronics and Logic Design.

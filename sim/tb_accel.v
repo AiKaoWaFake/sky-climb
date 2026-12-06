@@ -5,7 +5,8 @@ module tb_accel;
   wire sclk, csn, mosi; reg miso = 0; wire signed [7:0] ax, ay; wire valid; reg axis_y = 0; wire signed [6:0] tgt;
   reg signed [7:0] xdata = 8'sd0, ydata = 8'sd0; reg calib = 0, invert = 0; integer errs = 0;
   accel_spi #(.PWR_WAIT(2000), .GAP(500)) dut(.clk(clk), .rst(rst), .sclk(sclk), .csn(csn), .mosi(mosi), .miso(miso), .ax(ax), .ay(ay), .valid(valid));
-  tilt_ctrl tc(.clk(clk), .rst(rst), .ax(ax), .ay(ay), .axis_y(axis_y), .calib(calib), .invert(invert), .target(tgt));
+  tilt_ctrl #(.FB(8)) tc(   // short filter period so the filter settles within the test waits
+   .clk(clk), .rst(rst), .ax(ax), .ay(ay), .axis_y(axis_y), .calib(calib), .invert(invert), .target(tgt));
   // slave model (SPI mode 0)
   reg [7:0] cmd, addr, pwr = 0; integer bc = 0; reg [23:0] sh;
   always @(negedge csn) begin bc = 0; sh = 0; end
