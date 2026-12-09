@@ -98,4 +98,10 @@ All Verilog, Python scripts and pixel art in this repository were written or dra
 `docs/SkyClimb_Final_Report.pdf` is the full project report; `docs/presentation/` has the slides and the proposal (PDF). The slides use the Press Start 2P font by CodeMan38 (SIL Open Font License).
 
 ## Team
-10 Baht Por P: Wasuphon Chaosahnguan, Wuttipatara Arpanakapan, Siyon Duendensirikul, Theerin Boonputtham, Achira Tinnakorn. CPE222 Digital Electronics and Logic Design.
+10 Baht Por P: 
+Wasuphon Chaosahnguan
+Wuttipatara Arpanakapan
+Siyon Duendensirikul
+Theerin Boonputtham
+Achira Tinnakorn
+CPE222 Digital Electronics and Logic Design.
