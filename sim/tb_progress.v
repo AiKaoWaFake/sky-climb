@@ -3,7 +3,7 @@
 module tb_progress;
   reg clk = 0; always #5 clk = ~clk;
   integer errs = 0;
-  task chk(input c, input [255:0] m); begin if (c) $display("PASS  %0s", m); else begin $display("FAIL  %0s", m); errs = errs + 1; end end endtask
+  task chk(input c, input [511:0] m); begin if (c) $display("PASS  %0s", m); else begin $display("FAIL  %0s", m); errs = errs + 1; end end endtask
   // ---- difficulty thresholds ----
   reg dinit = 1; reg [13:0] score = 0; wire [3:0] pl, hl; wire [1:0] smax;
   difficulty dif(.clk(clk), .init(dinit), .score(score), .pl(pl), .hl(hl), .smax(smax));

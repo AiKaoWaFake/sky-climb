@@ -17,7 +17,7 @@ module tb_session;
     .row_name_f(row_name_f), .row_bcd_f(row_bcd_f), .row_id_f(row_id_f), .row_valid(row_valid), .bg_off(bgo), .face_left(face_left), .falling(falling));
   integer errs = 0, i;
   localparam MENU = 0, MODE = 1, COUNT = 2, NAME = 3, PLAY = 4, PAUSE = 5, DEAD = 6;
-  task chk(input ok, input [8*48-1:0] n); begin if (ok) $display("PASS  %0s", n); else begin $display("FAIL  %0s", n); errs = errs + 1; end end endtask
+  task chk(input ok, input [8*64-1:0] n); begin if (ok) $display("PASS  %0s", n); else begin $display("FAIL  %0s", n); errs = errs + 1; end end endtask
   task C; begin @(negedge clk); bc = 1; @(negedge clk); bc = 0; repeat (3) @(posedge clk); end endtask
   task U; begin @(negedge clk); bu = 1; @(negedge clk); bu = 0; repeat (3) @(posedge clk); end endtask
   task D; begin @(negedge clk); bd = 1; @(negedge clk); bd = 0; repeat (3) @(posedge clk); end endtask

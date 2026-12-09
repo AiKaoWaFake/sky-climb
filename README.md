@@ -83,17 +83,19 @@ cd sim && ./run_tests.sh
 
 All logic runs on the single 100 MHz clock (pixel clock is a clock enable). Per-frame object updates are processed one object per clock after each `game_tick`.
 
-## Status / known limits
-Simulated with Icarus Verilog only. It has **not** yet been synthesized or tried on a real board, so VGA timing on your monitor, button feel and game balance still need on-board testing.
+## Status
+Built with Vivado 2024.2 and tested on a Nexys A7-100T with a VGA monitor: graphics, tilt control, buttons, scoring, 7-segment display and LEDs all work. All testbenches pass in Icarus Verilog (92 self-checking checks plus a 30,025-frame bot run).
 
-## References
-- Digilent Nexys A7 Reference Manual and master XDC (pin assignments)
+## References and credits
+All Verilog, Python scripts and pixel art in this repository were written or drawn by the team; no third-party code is included.
+- Digilent Nexys A7 Reference Manual and master XDC (pin assignments in `constraints/` are based on it)
+- Analog Devices ADXL362 data sheet (accelerometer registers and SPI commands)
 - VESA 640x480 @ 60 Hz timing (25.175 MHz pixel clock; the design uses 25 MHz)
 - Doodle Jump (Lima Sky): game concept inspiration only, no code or assets used
 - AI coding assistant (Claude) helped draft and debug the code; the team reviews and must understand all of it
 
-## Presentation
-`docs/SkyClimb_Final_Report.pdf` is the full project report; `docs/presentation/` has the final-project slides and the proposal (PDF).
+## Documents
+`docs/SkyClimb_Final_Report.pdf` is the full project report; `docs/presentation/` has the slides and the proposal (PDF). The slides use the Press Start 2P font by CodeMan38 (SIL Open Font License).
 
 ## Team
 10 Baht Por P: Wasuphon Chaosahnguan, Wuttipatara Arpanakapan, Siyon Duendensirikul, Theerin Boonputtham, Achira Tinnakorn. CPE222 Digital Electronics and Logic Design.
